@@ -39,3 +39,6 @@ exclude:
   - vendor
   - "photos nba"
   - "*.mp4"
+# Videos shown on the site, kept despite the "*.mp4" above (Jekyll 3 matches them by file name)
+include:
+  - hackathon54.mp4

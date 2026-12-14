@@ -2,5 +2,7 @@
   A figure that opens full size on click.
   {% include figure.html src="/assets/img/projects/x.webp" alt="What the image shows" caption="Optional caption" %}
   Optional: width / height (pixels, avoids layout jumps), class="media" (square picture next to the text).
+  A src ending in .mp4 plays as a silent looping video, without the click to enlarge.
 {%- endcomment -%}
-<figure class="{{ include.class | default: 'shot' }}"><button class="zoom" type="button" aria-label="Enlarge the figure"><img src="{{ include.src | relative_url }}"{% if include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %} loading="lazy" alt="{{ include.alt | escape }}"></button>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+{%- assign fig_ext = include.src | split: "." | last | downcase -%}
+<figure class="{{ include.class | default: 'shot' }}">{% if fig_ext == "mp4" %}<div class="clip"><video src="{{ include.src | relative_url }}"{% if include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ include.alt | escape }}"></video></div>{% else %}<button class="zoom" type="button" aria-label="Enlarge the figure"><img src="{{ include.src | relative_url }}"{% if include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %} loading="lazy" alt="{{ include.alt | escape }}"></button>{% endif %}{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

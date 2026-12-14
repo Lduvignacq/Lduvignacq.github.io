@@ -513,6 +513,9 @@ section[id], .card, .rows > li { scroll-margin-top: 4.75rem; }
 }
 .zoom:hover { border-color: var(--hot); }
 .zoom img { display: block; width: 100%; height: auto; }
+/* Videos: same frame as a figure, no zoom. */
+.clip { border: 1px solid var(--rule); background: #000; }
+.clip video { display: block; width: 100%; height: auto; }
 .shot figcaption,
 .media figcaption {
   padding-top: .45rem;
